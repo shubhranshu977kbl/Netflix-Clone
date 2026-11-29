@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Browse - Netflix Clone</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav class="nav">
+    <span class="logo">NETFLIX CLONE</span>
+    <button class="tab active" data-view="browse">Browse</button>
+    <button class="tab" data-view="list">My List</button>
+    <span class="spacer"></span>
+    <select id="genre" aria-label="Filter by genre">
+      <option value="">All genres</option>
+      <option>Action</option>
+      <option>Drama</option>
+      <option>Sci-Fi</option>
+      <option>Comedy</option>
+    </select>
+    <input id="search" type="search" placeholder="Search titles" aria-label="Search titles">
+    <span id="who" class="who"></span>
+    <button id="logout" class="btn btn-ghost">Sign Out</button>
+  </nav>
+  <header id="hero" class="hero"></header>
+  <main id="rows"></main>
+  <script src="js/browse.js"></script>
+</body>
+</html>

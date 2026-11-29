@@ -1,0 +1,72 @@
+:root {
+  --red: #e50914;
+  --bg: #141414;
+  --panel: #1f1f1f;
+  --text: #f5f5f5;
+  --muted: #b3b3b3;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: "Helvetica Neue", Arial, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; cursor: pointer; }
+
+.logo { color: var(--red); font-weight: 800; font-size: 1.8rem; letter-spacing: 1px; }
+.btn { background: var(--red); color: #fff; border: 0; padding: .7rem 1.4rem; border-radius: 4px; font-size: 1rem; font-weight: 600; }
+.btn:hover { background: #f6121d; }
+.btn-ghost { background: rgba(109,109,110,.7); }
+.btn-ghost:hover { background: rgba(109,109,110,.4); }
+
+/* Landing */
+.landing { min-height: 100vh; display: flex; flex-direction: column;
+  background: linear-gradient(rgba(0,0,0,.65), rgba(0,0,0,.9)), radial-gradient(circle at 70% 20%, #5b0a10, #141414 70%); }
+.topbar { display: flex; justify-content: space-between; align-items: center; padding: 1.2rem 4%; }
+.hero-center { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 2rem 1rem; gap: 1.2rem; }
+.hero-center h1 { font-size: clamp(2rem, 6vw, 3.6rem); max-width: 14ch; }
+.hero-center p { font-size: clamp(1rem, 2.5vw, 1.4rem); color: var(--muted); }
+
+/* Auth forms */
+.auth-wrap { min-height: 100vh; display: flex; flex-direction: column;
+  background: radial-gradient(circle at 20% 10%, #3a0609, #141414 60%); }
+.auth-card { margin: 2rem auto; width: min(420px, 92%); background: rgba(0,0,0,.78); padding: 2.4rem 2rem; border-radius: 8px; }
+.auth-card h2 { margin-bottom: 1.4rem; }
+.auth-card input { width: 100%; padding: .9rem 1rem; margin-bottom: 1rem; background: #333; border: 1px solid transparent; border-radius: 4px; color: var(--text); font-size: 1rem; }
+.auth-card input:focus { outline: none; border-color: var(--red); }
+.auth-card .btn { width: 100%; margin-top: .4rem; }
+.auth-card .switch { margin-top: 1.2rem; color: var(--muted); font-size: .95rem; }
+.auth-card .switch a { color: var(--text); text-decoration: underline; }
+.msg { min-height: 1.3rem; margin-bottom: .6rem; font-size: .95rem; }
+.msg.error { color: #ff6b6b; }
+.msg.ok { color: #6bdc8b; }
+
+/* Browse */
+.nav { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;
+  padding: .8rem 4%; background: linear-gradient(#000, rgba(20,20,20,.92)); }
+.nav .spacer { flex: 1; }
+.nav input[type=search], .nav select { background: #222; border: 1px solid #444; color: var(--text); padding: .5rem .8rem; border-radius: 4px; font-size: .95rem; }
+.nav .tab { background: none; border: 0; color: var(--muted); font-size: 1rem; padding: .3rem .2rem; }
+.nav .tab.active { color: var(--text); font-weight: 600; }
+.nav .who { color: var(--muted); font-size: .9rem; }
+
+.hero { padding: 6rem 4% 4rem; min-height: 56vh; display: flex; flex-direction: column; justify-content: flex-end; gap: 1rem;
+  background: linear-gradient(90deg, rgba(20,20,20,.95) 20%, rgba(20,20,20,.2)), linear-gradient(0deg, var(--bg), transparent 40%), var(--hero-bg, #3a0609); }
+.hero h2 { font-size: clamp(1.8rem, 5vw, 3.2rem); }
+.hero p { max-width: 52ch; color: #ddd; line-height: 1.5; }
+.hero .actions { display: flex; gap: .8rem; flex-wrap: wrap; }
+
+main { padding: 1rem 4% 3rem; }
+.row h3 { margin: 1.6rem 0 .8rem; font-size: 1.25rem; }
+.scroller { display: flex; gap: .8rem; overflow-x: auto; padding-bottom: .8rem; scroll-snap-type: x proximity; }
+.card { flex: 0 0 180px; background: var(--panel); border-radius: 6px; overflow: hidden; scroll-snap-align: start; transition: transform .2s; }
+.card:hover { transform: scale(1.05); }
+.poster { height: 250px; display: flex; align-items: flex-end; padding: .7rem; font-weight: 700; font-size: 1.05rem;
+  background-size: cover; background-position: center; text-shadow: 0 2px 6px rgba(0,0,0,.8); }
+.card .meta { padding: .6rem .7rem .8rem; font-size: .85rem; color: var(--muted); display: flex; justify-content: space-between; align-items: center; gap: .4rem; }
+.card .meta button { background: none; border: 1px solid #666; color: var(--text); border-radius: 50%; width: 30px; height: 30px; font-size: 1rem; }
+.card .meta button.on { background: var(--red); border-color: var(--red); }
+.empty { color: var(--muted); padding: 2rem 0; }
+
+@media (max-width: 600px) {
+  .card { flex-basis: 140px; }
+  .poster { height: 190px; font-size: .95rem; }
+  .hero { padding-top: 4rem; }
+}
